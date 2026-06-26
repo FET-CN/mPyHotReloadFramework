@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mpyhr"
+version = "0.1.0"
+description = "Vite-style hot-reload framework for MicroPython (host CLI + device runtime)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pyserial>=3.5",
+    "mpremote>=1.23",
+    "watchdog>=4.0",
+]
+
+[project.scripts]
+mpyhr = "mpyhr.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["host/mpyhr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# device/ is MicroPython code, not importable under CPython
+addopts = "-ra"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
